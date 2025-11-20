@@ -6,7 +6,7 @@
             <meta http-equiv='content-type' content='text/html; charset=UTF-8'>
             <meta name='apple-mobile-web-app-capable' content='yes' />
             <meta name='apple-mobile-web-app-status-bar-style' content='black-translucent' />
-            <meta http-equiv='refresh' content='10'>
+           
 
             <link rel="stylesheet" href='../static/email.css'/>
         </head>
@@ -14,10 +14,10 @@
 		<div id="background-wrapper">
 			<nav id="page-nav">
 				<img id="logo-long" src="../assets/logo-long.png" alt="EchoWAV logo">
-				<a href="status.html">STATUS</a>
-				<a href="logs.html">LOGS</a>
-				<a href="email_management.html" class="active">ALERT-SUB</a>
-				<a href="calibrate.html">CALIBRATE</a>
+				<a href="status.php">STATUS</a>
+				<a href="logs.php">LOGS</a>
+				<a href="email_management.php" class="active">ALERT-SUB</a>
+				<a href="calibrate.php">CALIBRATE</a>
 			</nav>
 		</div>
 		</body>

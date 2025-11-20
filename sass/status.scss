@@ -1,0 +1,35 @@
+@use 'style';
+
+#main-container {
+	display: grid;
+	justify-content: center;
+	justify-items: center;
+	align-content: start;
+	grid:
+		"nav" auto
+		"timeDate" auto
+		"status" auto
+		;
+	gap: 20px;
+}
+#status_indicator {
+	font-size: 3em;
+	margin: 10px;
+}
+#status_image {
+}
+#status-box {
+	grid-area: status;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	background-color: style.$blue;
+	border-radius: 10px;
+	padding: 20px;
+}
+time {
+	grid-area: timeDate;
+	align-self: end;
+	color: purple;
+}
