@@ -7,6 +7,7 @@ body {
   color: white;
   font-size: 24px;
   height: 100vh;
+  font-family: "courier", monospace;
 }
 
 #page-nav {
@@ -31,8 +32,8 @@ body {
   border-bottom: solid #fe348b 0.5em;
 }
 #page-nav a.active {
-  color: #0fcaf9;
-  border-bottom: solid #0fcaf9 0.5em;
+  color: #ffa833;
+  border-bottom: solid #ffa833 0.5em;
 }
 
 #logo-long {
@@ -46,6 +47,25 @@ body {
   margin: auto;
   padding: 0 0 2em;
   border-radius: 10px;
+}
+
+input {
+  appearance: none;
+}
+
+#subField label {
+  visibility: hidden;
+}
+
+input[type=text] {
+  width: 100%;
+  height: 1em;
+  font: inherit;
+  border: solid #fe348b;
+}
+
+input[type=radio] {
+  background-color: #ffa833;
 }
 
 /*# sourceMappingURL=email.css.map */

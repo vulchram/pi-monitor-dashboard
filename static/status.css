@@ -7,6 +7,7 @@ body {
   color: white;
   font-size: 24px;
   height: 100vh;
+  font-family: "courier", monospace;
 }
 
 #page-nav {
@@ -31,8 +32,8 @@ body {
   border-bottom: solid #fe348b 0.5em;
 }
 #page-nav a.active {
-  color: #0fcaf9;
-  border-bottom: solid #0fcaf9 0.5em;
+  color: #ffa833;
+  border-bottom: solid #ffa833 0.5em;
 }
 
 #logo-long {
