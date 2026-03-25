@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 
 import psycopg2
+import configparser
+
+config = configparser.ConfigParser()
+config.read('conf.ini')
 
 # connection establishment
 conn = psycopg2.connect(
-   database="postgres",
-    user='dragon',
-    password='password',
-    host='localhost',
-    port= '5432'
+    database= 'postgres',
+    user= config.get('database-access', 'user'),
+    password= config.get('database-access', 'password'),
+    host= config.get('hosting', 'pg_host'),
+    port= config.get('hosting', 'pg_port')
 )
 
 conn.autocommit = True
@@ -17,7 +21,8 @@ conn.autocommit = True
 cursor = conn.cursor()
 
 # query to create a database 
-sql = ''' CREATE database seniorDesign ''';
+dbname = config.get('database-access', 'dbname')
+sql = f"CREATE database {dbname}";
 
 # executing above query
 cursor.execute(sql)

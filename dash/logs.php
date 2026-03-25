@@ -14,7 +14,7 @@
 		<div id="background-wrapper">
 			<nav id="page-nav">
 				<img id="logo-long" src="../assets/logo-long.png" alt="EchoWAV logo">
-				<a href="status.php">STATUS</a>
+				<a href="/dash/">STATUS</a>
 				<a href="logs.php" class="active">LOGS</a>
 				<a href="email_management.php">ALERT-SUB</a>
 				<a href="calibrate.php">CALIBRATE</a>
@@ -25,10 +25,13 @@
 				<th>System ID</th><th>DATE / TIME</th>
 			</tr>
 				<?php
-					$host        = "host = localhost";
-					$port        = "port = 5432";
-					$dbname      = "dbname = seniordesign";
-					$credentials = "user= dragon password=postgres";
+					#extract db connection info 
+					$conf = parse_ini_file("../conf.ini", true);
+
+					$host        = "host = " . $conf['hosting']['pg_host'];
+					$port        = "port = " . $conf['hosting']['pg_port'];
+					$dbname      = "dbname = " . $conf['database-access']['dbname'];
+					$credentials = "user= " . $conf['database-access']['user'] . " password= " . $conf['database-access']['password'];
 
 					$db = pg_connect( "$host $port $dbname $credentials"  );
 					if(!$db) {

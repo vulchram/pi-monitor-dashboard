@@ -15,10 +15,10 @@
 			<div id="main-container">
 				<nav id="page-nav">
 					<img id="logo-long" src="../assets/logo-long.png" alt="EchoWAV logo">
-					<a href="status.php" class="active">STATUS</a>
-					<a href="logs.php">LOGS</a>
-					<a href="email_management.php">ALERT-SUB</a>
-					<a href="calibrate.php">CALIBRATE</a>
+					<a href="index.php" class="active">STATUS</a>
+					<a href="./logs.php">LOGS</a>
+					<a href="./email_management.php">ALERT-SUB</a>
+					<a href="./calibrate.php">CALIBRATE</a>
 				</nav>
 				<main id="status-box">
 					<p id="status_indicator">NORMAL</p>

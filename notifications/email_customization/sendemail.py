@@ -29,10 +29,15 @@ from email.mime.text import MIMEText
 from email.mime.base import MIMEBase
 from email import encoders
 
-username = "garbagecollector1134@gmail.com"
-password = "your_password" #pass
-smtp_host = "smtp.gmail.com"
-smtp_port = 587
+import configparser
+
+config = configparser.ConfigParser()
+config.read('../conf.ini')
+
+username = config.get('email', 'user')
+password = config.get('email', 'password')
+smtp_host = config.get('email', 'smtp_host')
+smtp_port = config.get('email', 'smtp_port')
 
 def email_send(rec, subj, message, sender=username, attachments=[], body_type="html"):
 # defaul sender=username. You can also specify here an alias, like "Name Surname <name.surname@example.com>"

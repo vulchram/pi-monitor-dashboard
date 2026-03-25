@@ -1,16 +1,15 @@
-from sendemail import email_send
-#import db connection library
+from email_customization.sendemail import email_send
 
-def send_alert(systemID, dateTime, waveform):
+def send_alert(systemID, dateTime, waveform, emails):
 
     subject = "SD-Project Alert"
     sender = "rPI Senior Design"
 
     recipients = []
-    recipients.append("gabbygeppert@gmail.com") #<- manage this list using the email database table
+    recipients.append(emails) #<- manage this list using the email database table
 
     attachments = []
-    attachments.append(waveform)     #may be able to send waveform image if that is available
+    #attachments.append(waveform)     #may be able to send waveform image if that is available
 
     body = ""
 

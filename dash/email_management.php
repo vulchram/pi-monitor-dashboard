@@ -14,7 +14,7 @@
 		<div id="background-wrapper">
 			<nav id="page-nav">
 				<img id="logo-long" src="../assets/logo-long.png" alt="EchoWAV logo">
-				<a href="status.php">STATUS</a>
+				<a href="/dash/">STATUS</a>
 				<a href="logs.php">LOGS</a>
 				<a href="email_management.php" class="active">ALERT-SUB</a>
 				<a href="calibrate.php">CALIBRATE</a>
@@ -35,10 +35,13 @@
 			<input type="submit">
 			</form>
 			<?php
-					$host        = "host = localhost";
-					$port        = "port = 5432";
-					$dbname      = "dbname = seniordesign";
-					$credentials = "user=dragon password=postgres";
+					#extract db connection info 
+					$conf = parse_ini_file("../conf.ini", true);
+
+					$host        = "host = " . $conf['hosting']['pg_host'];
+					$port        = "port = " . $conf['hosting']['pg_port'];
+					$dbname      = "dbname = " . $conf['database-access']['dbname'];
+					$credentials = "user= " . $conf['database-access']['user'] . " password= " . $conf['database-access']['password'];
 
 					$db = pg_connect( "$host $port $dbname $credentials"  );
 					if(!$db) {
@@ -51,11 +54,13 @@
 					$formValues['id'] = isset($_POST['eemployeeID']) ? $_POST['eemployeeID'] : '';
 					$formValues['email'] = isset($_POST['eemail']) ? $_POST['eemail'] : '';
 
+					if (!($formValues['id'] == ''||$formValues['email'] == '')){
 					if ($formValues['action'] == "insert"){
 					$ret = pg_insert($db, 'alertemails', array("employeeid"=>$formValues['id'], "email"=>$formValues['email']));
 					} else if ($formValues['action'] == "delete"){
 					$ret = pg_delete($db, 'alertemails', array("employeeid"=>$formValues['id'], "email"=>$formValues['email']));
 					}
+					} else $ret = null;
 					if(!$ret) {
 						echo pg_last_error($db);
 						exit;

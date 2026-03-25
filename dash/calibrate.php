@@ -14,7 +14,7 @@
 		<div id="background-wrapper">
 			<nav id="page-nav">
 				<img id="logo-long" src="../assets/logo-long.png" alt="EchoWAV logo">
-				<a href="status.php">STATUS</a>
+				<a href="/dash/">STATUS</a>
 				<a href="logs.php">LOGS</a>
 				<a href="email_management.php">ALERT-SUB</a>
 				<a href="calibrate.php" class="active">CALIBRATE</a>
