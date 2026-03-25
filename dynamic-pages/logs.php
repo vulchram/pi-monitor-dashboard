@@ -22,20 +22,20 @@
 			<main>
 			<table>
 			<tr>
-				<th>System ID</th><th>TIME</th><th>DATE</th>
+				<th>System ID</th><th>DATE / TIME</th>
 			</tr>
 				<?php
 					$host        = "host = localhost";
 					$port        = "port = 5432";
-					$dbname      = "dbname = postgres";
-					$credentials = "user = postgres password=catcat";
+					$dbname      = "dbname = seniordesign";
+					$credentials = "user= dragon password=postgres";
 
 					$db = pg_connect( "$host $port $dbname $credentials"  );
 					if(!$db) {
 						echo "Error : Unable to open database\n";
 					} 
 					$sql =<<<EOF
-						SELECT * FROM alertlog;
+						SELECT * FROM alertHistory;
 						EOF;
 
 					$ret = pg_query($db, $sql);
@@ -47,7 +47,6 @@
 						echo "<tr>";
 							echo "<td>" . $row[0] . "</td>";
 							echo "<td>" . $row[1] . "</td>";
-							echo "<td>" . $row[2] . "</td>";
 						echo "</tr>";
 					}
 					pg_close($db);

@@ -22,30 +22,39 @@
 			<form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
 				<fieldset id="actionField">
 					<legend>Action</legend>
-					<label><input type="radio" name="action" value="insert">ADD</label>
-					<label><input type="radio" name="action" value="delete">DELETE</label>
+					<div>
+						<label><input type="radio" name="action" value="insert" required>ADD</label><!--
+						--><label><input type="radio" name="action" value="delete" required>DELETE</label>
+					</div>
 				</fieldset>
 				<fieldset id="subField">
 					<legend>Subscription Info</legend>
-					<label for="employeeID">ID:</label> <input type="text" name="employeeID" placeholder="Employee ID"><br>
-					<label for="eemail">E-mail:</label> <input type="text" name="eemail" placeholder="Email"><br>
+					<label for="eemployeeID">ID:</label> <input type="text" name="eemployeeID" placeholder="Employee ID" required><br>
+					<label for="eemail">E-mail:</label> <input type="text" name="eemail" placeholder="Email" required><br>
 				</fieldset>
 			<input type="submit">
 			</form>
 			<?php
 					$host        = "host = localhost";
 					$port        = "port = 5432";
-					$dbname      = "dbname = postgres";
-					$credentials = "user = postgres password=catcat";
+					$dbname      = "dbname = seniordesign";
+					$credentials = "user=dragon password=postgres";
 
 					$db = pg_connect( "$host $port $dbname $credentials"  );
 					if(!$db) {
 						echo "Error : Unable to open database\n";
 					} 
-					if ($_POST["action"] == "insert"){
-					$ret = pg_insert($db, "emails", array("id"=>$_POST["employeeID"], "email"=>$_POST["eemail"]));
-					} else if ($_POST["action"] == "delete"){
-					$ret = pg_delete($db, "emails", array("id"=>$_POST["employeeID"], "email"=>$_POST["eemail"]));
+
+					#instantiate form values to get rid of warnings
+					$formValues = array();
+					$formValues['action'] = isset($_POST['action']) ? $_POST['action'] : 'insert';
+					$formValues['id'] = isset($_POST['eemployeeID']) ? $_POST['eemployeeID'] : '';
+					$formValues['email'] = isset($_POST['eemail']) ? $_POST['eemail'] : '';
+
+					if ($formValues['action'] == "insert"){
+					$ret = pg_insert($db, 'alertemails', array("employeeid"=>$formValues['id'], "email"=>$formValues['email']));
+					} else if ($formValues['action'] == "delete"){
+					$ret = pg_delete($db, 'alertemails', array("employeeid"=>$formValues['id'], "email"=>$formValues['email']));
 					}
 					if(!$ret) {
 						echo pg_last_error($db);
