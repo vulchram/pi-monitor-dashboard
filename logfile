@@ -1,8 +1,0 @@
-2026-03-25 00:11:12.773 CDT [72924] LOG:  starting PostgreSQL 17.8 on x86_64-pc-linux-gnu, compiled by clang version 21.1.8, 64-bit
-2026-03-25 00:11:12.774 CDT [72924] LOG:  listening on IPv6 address "::1", port 5432
-2026-03-25 00:11:12.774 CDT [72924] LOG:  listening on IPv4 address "127.0.0.1", port 5432
-2026-03-25 00:11:12.795 CDT [72924] LOG:  listening on Unix socket "/home/dragon/pgsocket/.s.PGSQL.5432"
-2026-03-25 00:11:12.812 CDT [72939] LOG:  database system was shut down at 2026-03-25 00:01:50 CDT
-2026-03-25 00:11:12.820 CDT [72924] LOG:  database system is ready to accept connections
-2026-03-25 00:16:12.848 CDT [72937] LOG:  checkpoint starting: time
-2026-03-25 00:16:13.039 CDT [72937] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.127 s, sync=0.022 s, total=0.192 s; sync files=3, longest=0.013 s, average=0.008 s; distance=0 kB, estimate=0 kB; lsn=0/1DCE568, redo lsn=0/1DCE4D8
