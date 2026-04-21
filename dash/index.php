@@ -21,7 +21,48 @@
 					<a href="./calibrate.php">CALIBRATE</a>
 				</nav>
 				<main id="status-box">
-					<p id="status_indicator">NORMAL</p>
+					<?php
+					#extract db connection info 
+					$conf = parse_ini_file("../conf.ini", true);
+
+					$host        = "host = " . $conf['hosting']['pg_host'];
+					$port        = "port = " . $conf['hosting']['pg_port'];
+					$dbname      = "dbname = " . $conf['database-access']['dbname'];
+					$credentials = "user= " . $conf['database-access']['user'] . " password= " . $conf['database-access']['password'];
+
+					$db = pg_connect( "$host $port $dbname $credentials"  );
+					if(!$db) {
+						echo "Error : Unable to open database\n";
+					} 
+					$sql =<<<EOF
+						SELECT dateTime FROM alertHistory ORDER BY "datetime" desc;
+						EOF;
+
+					$ret = pg_query($db, $sql);
+					if(!$ret) {
+						echo pg_last_error($db);
+						exit;
+					} 
+					echo "<p id=\"status_indicator\">";
+					if($row = pg_fetch_row($ret)) {
+						$dt = new DateTimeImmutable($row[0]);
+						$timeLimit = date_interval_create_from_date_string("1 hour");
+						$interval = date_sub(new DateTime(date("Y/m/d H:i:s")), $timeLimit);
+						//echo $interval->format("%Y/%m/%d %H:%i:%s");
+						if ($interval < $dt){
+							echo "ISSUE DETECTED";
+						}
+						else {
+							echo "NORMAL";
+						}
+					} 
+					else {
+						echo "NORMAL";
+					}
+					echo "</p>";
+
+					pg_close($db);
+				?>
 					<!--<img id="status_image" src="placeholder-wav.png" alt="waveform">-->
 				</main>
 				<time>

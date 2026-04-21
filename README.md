@@ -7,6 +7,8 @@ this package contains all the materials required to set up the local dashboard a
     - python
         - psycopg2
         - configparser
+    - psycopg2 (python library)
+    - php-pgsql
 
 ## setup steps: 
 1. navigate to `conf.ini`, and configure the system
