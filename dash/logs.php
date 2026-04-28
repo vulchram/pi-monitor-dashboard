@@ -22,7 +22,7 @@
 			<main>
 			<table>
 			<tr>
-				<th>System ID</th><th>DATE / TIME</th>
+				<th>System ID</th><th>Start Date/Time</th><th>End Date/Time</th>
 			</tr>
 				<?php
 					#extract db connection info 
@@ -50,6 +50,7 @@
 						echo "<tr>";
 							echo "<td>" . $row[0] . "</td>";
 							echo "<td>" . $row[1] . "</td>";
+							echo "<td>" . $row[2] . "</td>";
 						echo "</tr>";
 					}
 					pg_close($db);

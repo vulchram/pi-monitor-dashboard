@@ -29,7 +29,7 @@ cursor.execute(sql)
 print("Database has been created successfully !!");
 
 #create table with systemID and dateTime
-cursor.execute("CREATE TABLE alertHistory (systemID integer, dateTime timestamp);")
+cursor.execute("CREATE TABLE alertHistory (systemID integer, dateTime timestamp, endTime timestamp);")
 
 #create table with employeeID and email
 cursor.execute("CREATE TABLE alertEmails (employeeID varchar(80), email varchar(255));")
