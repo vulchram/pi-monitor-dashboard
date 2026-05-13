@@ -63,6 +63,10 @@ body {
   margin: 10px;
 }
 
+#status_image {
+  width: 25vw;
+}
+
 #status-box {
   grid-area: status;
   display: flex;
@@ -78,6 +82,10 @@ time {
   grid-area: timeDate;
   align-self: end;
   color: purple;
+}
+
+#status-box.issue {
+  background-color: #fe348b;
 }
 
 /*# sourceMappingURL=status.css.map */

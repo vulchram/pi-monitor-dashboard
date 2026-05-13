@@ -21,16 +21,19 @@ body {
   flex-wrap: wrap;
   gap: 10px;
 }
+
 #page-nav a {
   color: #ff6945;
   text-decoration: none;
   font-weight: bold;
   padding: 0.5em;
 }
+
 #page-nav a:hover {
   color: #fe348b;
   border-bottom: solid #fe348b 0.5em;
 }
+
 #page-nav a.active {
   color: #ffa833;
   border-bottom: solid #ffa833 0.5em;
@@ -48,5 +51,7 @@ body {
   padding: 0 0 2em;
   border-radius: 10px;
 }
+
+
 
 /*# sourceMappingURL=calibrate.css.map */

@@ -20,6 +20,7 @@
 				<a href="calibrate.php">CALIBRATE</a>
 			</nav>
 			<main>
+				 <input type="text" placeholder="Search logs">
 			<table>
 			<tr>
 				<th>System ID</th><th>Start Date/Time</th><th>End Date/Time</th>
@@ -38,7 +39,7 @@
 						echo "Error : Unable to open database\n";
 					} 
 					$sql =<<<EOF
-						SELECT * FROM alertHistory;
+						SELECT * FROM alertHistory ORDER BY datetime DESC;
 						EOF;
 
 					$ret = pg_query($db, $sql);

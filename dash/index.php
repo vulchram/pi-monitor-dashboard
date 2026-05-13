@@ -11,6 +11,7 @@
             <link rel="stylesheet" href='../static/status.css'/>
         </head>
         <body>
+			
 		<div id="background-wrapper">
 			<div id="main-container">
 				<nav id="page-nav">
@@ -20,7 +21,7 @@
 					<a href="./email_management.php">ALERT-SUB</a>
 					<a href="./calibrate.php">CALIBRATE</a>
 				</nav>
-				<main id="status-box">
+				<!--<main id="status-box">-->
 					<?php
 					#extract db connection info 
 					$conf = parse_ini_file("../conf.ini", true);
@@ -35,7 +36,7 @@
 						echo "Error : Unable to open database\n";
 					} 
 					$sql =<<<EOF
-						SELECT dateTime FROM alertHistory ORDER BY "datetime" desc;
+						SELECT dateTime FROM alertHistory ORDER BY datetime DESC;
 						EOF;
 
 					$ret = pg_query($db, $sql);
@@ -43,31 +44,36 @@
 						echo pg_last_error($db);
 						exit;
 					} 
-					echo "<p id=\"status_indicator\">";
+					echo "<main id=\"status-box\"";
 					if($row = pg_fetch_row($ret)) {
 						$dt = new DateTimeImmutable($row[0]);
+						#echo $dt->format("Y/m/d H:i:s");
 						$timeLimit = date_interval_create_from_date_string("1 hour");
-						$interval = date_sub(new DateTime(date("Y/m/d H:i:s")), $timeLimit);
-						//echo $interval->format("%Y/%m/%d %H:%i:%s");
-						if ($interval < $dt){
-							echo "ISSUE DETECTED";
+						$interval = date_sub(new DateTime("now", new DateTimeZone('America/Chicago')), $timeLimit);
+						#echo $interval->format("Y/m/d H:i:s");
+						if ($interval > $dt){
+							echo " class=\"issue\">
+							<p id=\"status_indicator\"> ISSUE DETECTED";
 						}
 						else {
-							echo "NORMAL";
+							echo ">
+							<p id=\"status_indicator\"> NORMAL";
 						}
 					} 
 					else {
-						echo "NORMAL";
+						echo ">
+						<p id=\"status_indicator\"> NORMAL";
 					}
 					echo "</p>";
 
 					pg_close($db);
 				?>
-					<!--<img id="status_image" src="placeholder-wav.png" alt="waveform">-->
+					<img id="status_image" src="../assets/placeholder_spec.png" alt="waveform">
 				</main>
 				<time>
 					<?php
-						echo date("Y/m/d H:i:s");
+						$now = new DateTime("now", new DateTimeZone('America/Chicago'));
+						echo $now->format('m/d/Y, H:i:s');
 					?>
 				</time>
 			</div>

@@ -19,6 +19,8 @@
 				<a href="email_management.php">ALERT-SUB</a>
 				<a href="calibrate.php" class="active">CALIBRATE</a>
 			</nav>
+
+			<button> Start Calibration Process </button>
 		</div>
 		</body>
 	</html>

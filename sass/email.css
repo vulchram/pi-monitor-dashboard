@@ -1,0 +1,125 @@
+/*global styling*/
+body {
+  margin: 0;
+  background-color: #ffa833;
+  background-image: linear-gradient(to bottom right, #ffa833, #fe348b);
+  background-attachment: fixed;
+  color: white;
+  font-size: 24px;
+  height: 100vh;
+  font-family: "courier", monospace;
+}
+
+#page-nav {
+  min-width: 50vw;
+  grid-area: nav;
+  background-color: white;
+  height: 3em;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#page-nav a {
+  color: #ff6945;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5em;
+}
+#page-nav a:hover {
+  color: #fe348b;
+  border-bottom: solid #fe348b 0.5em;
+}
+#page-nav a.active {
+  color: #ffa833;
+  border-bottom: solid #ffa833 0.5em;
+}
+
+#logo-long {
+  object-fit: contain;
+  height: 100%;
+}
+
+#background-wrapper {
+  background-color: rgba(225, 225, 225, 0.7);
+  width: fit-content;
+  margin: auto;
+  padding: 0 0 2em;
+  border-radius: 10px;
+}
+
+form {
+  padding: 3%;
+}
+
+input {
+  appearance: none;
+  margin: 0;
+}
+
+fieldset {
+  border: none;
+}
+fieldset legend {
+  visibility: hidden;
+  font-size: 0;
+}
+
+#subField label {
+  visibility: hidden;
+  font-size: 0;
+}
+
+input[type=text] {
+  width: 80%;
+  padding: 1%;
+  margin: 1% 9%;
+  height: 1em;
+  font: inherit;
+  border: solid #fe348b;
+  border-radius: 0.2em;
+}
+
+#actionField div {
+  display: flex;
+  justify-content: center;
+  gap: 5%;
+  align-items: center;
+  height: 4em;
+}
+#actionField label {
+  background-color: #ffa833;
+  width: 22%;
+  padding: 1.5%;
+  text-align: center;
+  border-radius: 0.5em;
+  font-size: 2em;
+}
+#actionField label:hover:not(#actionField label:has(input:checked)) {
+  font-weight: bold;
+  cursor: pointer;
+}
+#actionField label:has(input:checked) {
+  background-color: #fe348b;
+  padding: 2%;
+}
+
+input[type=submit] {
+  background-color: #0fcaf9;
+  width: 22%;
+  padding: 0.5%;
+  border: solid white 0.2em;
+  border-radius: 0.2em;
+  margin: 0 38%;
+  font: inherit;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+input[type=submit]:hover {
+  border-color: #fe348b;
+  cursor: pointer;
+}
+
+/*# sourceMappingURL=email.css.map */

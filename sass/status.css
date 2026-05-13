@@ -1,0 +1,83 @@
+/*global styling*/
+body {
+  margin: 0;
+  background-color: #ffa833;
+  background-image: linear-gradient(to bottom right, #ffa833, #fe348b);
+  background-attachment: fixed;
+  color: white;
+  font-size: 24px;
+  height: 100vh;
+  font-family: "courier", monospace;
+}
+
+#page-nav {
+  min-width: 50vw;
+  grid-area: nav;
+  background-color: white;
+  height: 3em;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#page-nav a {
+  color: #ff6945;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5em;
+}
+#page-nav a:hover {
+  color: #fe348b;
+  border-bottom: solid #fe348b 0.5em;
+}
+#page-nav a.active {
+  color: #ffa833;
+  border-bottom: solid #ffa833 0.5em;
+}
+
+#logo-long {
+  object-fit: contain;
+  height: 100%;
+}
+
+#background-wrapper {
+  background-color: rgba(225, 225, 225, 0.7);
+  width: fit-content;
+  margin: auto;
+  padding: 0 0 2em;
+  border-radius: 10px;
+}
+
+#main-container {
+  display: grid;
+  justify-content: center;
+  justify-items: center;
+  align-content: start;
+  grid: "nav" auto "timeDate" auto "status" auto;
+  gap: 20px;
+}
+
+#status_indicator {
+  font-size: 3em;
+  margin: 10px;
+}
+
+#status-box {
+  grid-area: status;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background-color: #0fcaf9;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+time {
+  grid-area: timeDate;
+  align-self: end;
+  color: purple;
+}
+
+/*# sourceMappingURL=status.css.map */

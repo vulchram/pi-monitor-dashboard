@@ -17,6 +17,7 @@
 	margin: 10px;
 }
 #status_image {
+	width: 25vw;
 }
 #status-box {
 	grid-area: status;
@@ -32,4 +33,7 @@ time {
 	grid-area: timeDate;
 	align-self: end;
 	color: purple;
+}
+#status-box.issue {
+	background-color: style.$pink;
 }
