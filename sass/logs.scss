@@ -9,9 +9,26 @@ main {
 	row-gap: 30px;
 }
 
+#date {
+	display: flex;
+	gap: 20px;
+	 legend {
+		visibility: visible;
+		//font-size: 30px;
+	 }
+}
+form {
+	//background-color: style.$transparent_white;
+	border: solid;
+	font-size: 20px;
+	color: style.$purple;
+	background-color: style.$transparent-white;
+}
+
 table {
 	background-color: white;
 	color: black;
+	overflow-y: auto;
 }
 
 td,
@@ -28,3 +45,4 @@ input {
 	width: 60%;
 	font: inherit;
 }
+

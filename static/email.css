@@ -66,6 +66,23 @@ fieldset legend {
   font-size: 0;
 }
 
+input[type=submit] {
+  background-color: #0fcaf9;
+  width: 22%;
+  padding: 0.5%;
+  border: solid white 0.2em;
+  border-radius: 0.2em;
+  margin: 0 38%;
+  font: inherit;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+input[type=submit]:hover {
+  border-color: #fe348b;
+  cursor: pointer;
+}
+
 #subField label {
   visibility: hidden;
   font-size: 0;
@@ -103,23 +120,6 @@ input[type=text] {
 #actionField label:has(input:checked) {
   background-color: #fe348b;
   padding: 2%;
-}
-
-input[type=submit] {
-  background-color: #0fcaf9;
-  width: 22%;
-  padding: 0.5%;
-  border: solid white 0.2em;
-  border-radius: 0.2em;
-  margin: 0 38%;
-  font: inherit;
-  color: white;
-  text-align: center;
-  font-weight: bold;
-}
-input[type=submit]:hover {
-  border-color: #fe348b;
-  cursor: pointer;
 }
 
 /*# sourceMappingURL=email.css.map */

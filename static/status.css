@@ -49,6 +49,40 @@ body {
   border-radius: 10px;
 }
 
+form {
+  padding: 3%;
+}
+
+input {
+  appearance: none;
+  margin: 0;
+}
+
+fieldset {
+  border: none;
+}
+fieldset legend {
+  visibility: hidden;
+  font-size: 0;
+}
+
+input[type=submit] {
+  background-color: #0fcaf9;
+  width: 22%;
+  padding: 0.5%;
+  border: solid white 0.2em;
+  border-radius: 0.2em;
+  margin: 0 38%;
+  font: inherit;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+}
+input[type=submit]:hover {
+  border-color: #fe348b;
+  cursor: pointer;
+}
+
 #main-container {
   display: grid;
   justify-content: center;
