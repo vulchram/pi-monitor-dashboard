@@ -7,7 +7,6 @@ this package contains all the materials required to set up the local dashboard a
     - python
         - psycopg2
         - configparser
-    - psycopg2 (python library)
     - php-pgsql
 
 ## setup steps: 
